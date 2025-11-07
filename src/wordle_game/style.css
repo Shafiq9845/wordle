@@ -102,3 +102,25 @@ body {
     position: absolute;
     opacity: 0;
 }
+
+.reset-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.25s ease;
+}
+
+.reset-btn:hover {
+    background-color: #45a049;
+    transform: scale(1.05);
+}
+
+.reset-btn:active {
+    transform: scale(0.95);
+}

@@ -22,6 +22,7 @@ const Game = () => {
         const wordList = data.split("\n").map((w) => w.trim().toLowerCase());
         setWord(wordList[Math.floor(Math.random() * wordList.length)]);
       });
+
   }, []);
 
   const handleInput = (e) => {
@@ -94,6 +95,15 @@ const Game = () => {
           />
         );
       })}
+      {(showAnswer || isGameOver) && (
+          <input
+            type="button"
+            value="Reset"
+            className="reset-btn"
+            onClick={() => window.location.reload()}
+          />
+      )}
+
 
       {showAnswer && (
         <div className="answer-box">
