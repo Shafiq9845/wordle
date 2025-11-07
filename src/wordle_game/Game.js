@@ -38,6 +38,20 @@ const Game = () => {
     }
   };
 
+
+  const resetGame = () => {
+  setGuesses(Array(6).fill(null));
+  setCurrentGuess("");
+  setIsGameOver(false);
+  setShowAnswer(false);
+  fetch("/filtered_words.txt")
+    .then(res => res.text())
+    .then(data => {
+      const words = data.split("\n").map(w => w.trim().toLowerCase());
+      setWord(words[Math.floor(Math.random() * words.length)]);
+    });
+};
+
   const handleKeyDown = (e) => {
     if (isGameOver) return;
 
@@ -96,12 +110,7 @@ const Game = () => {
         );
       })}
       {(showAnswer || isGameOver) && (
-          <input
-            type="button"
-            value="Reset"
-            className="reset-btn"
-            onClick={() => window.location.reload()}
-          />
+          <input type="button" value="Reset" className="reset-btn" onClick={resetGame} />
       )}
 
 
